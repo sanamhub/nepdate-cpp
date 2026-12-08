@@ -1,7 +1,7 @@
 # Benchmarks: `nepdate` and `nepdate-patro`
 
 Time and allocation of the C++ library on operations B1 to B8 of
-[`shared/spec/BENCHMARK.md`](../shared/spec/BENCHMARK.md), measured with Google Benchmark 1.9.5
+the hub's [benchmark protocol](../shared/spec/BENCHMARK.md), measured with Google Benchmark 1.9.5
 through [`bench/`](../bench/). C++ has no mature competitor that passes
 [`docs/competitors.md`](competitors.md), so this run reports this port only.
 
@@ -61,7 +61,7 @@ operation.
 
 The comparison with C# NepDate, the original library, and the target check from `spec/BENCHMARK.md` section 6 are in the hub: [performance page](https://nepdate.com/docs/project/performance/).
 
-| ID | Operation | nepdate ns/op | std ns | bytes/op | ADR-0004 target ns/op |
+| ID | Operation | nepdate ns/op | std ns | bytes/op | Target ns/op |
 |---|---|---:|---:|---:|---:|
 | B1 | BS to AD | 6.76 | 0.21 | 0 | ≤ 8 |
 | B2 | AD to BS | 8.15 | 0.17 | 0 | ≤ 8 |
@@ -72,12 +72,12 @@ The comparison with C# NepDate, the original library, and the target check from 
 | B7 | patro info of a day | 9.44 | 0.15 | 0 | ≤ 10 |
 | B8 | patro month grid | 369.48 | 5.17 | 0 | ≤ 250 |
 
-Every row allocates 0 bytes. B7 now meets its ADR-0004 target of 10 ns (9.44 ns). B8 still misses
+Every row allocates 0 bytes. B7 now meets its target of 10 ns (9.44 ns). B8 still misses
 250 ns (369.48 ns); this is reported, not hidden.
 
 ## Notes
 
-- This run follows the move of the patro tables into a header (ADR-0008), which lets the month
+- This run follows the move of the patro tables into a header, which lets the month
   grid inline its table reads. Against the 2026-11-16 run on the same compiler, B7 went from
   11.64 ns to 9.44 ns and B8 from 503.55 ns to 369.48 ns (27 percent faster). B1 to B6 did not
   change in the source; their small shifts (up to 4 percent) are run-to-run spread.

@@ -1,7 +1,7 @@
 #ifndef NEPDATE_OSTREAM_HPP
 #define NEPDATE_OSTREAM_HPP
 
-// operator<< for date and date_range (D-11). Separate from format.hpp so a translation unit that
+// operator<< for date and date_range. Separate from format.hpp so a translation unit that
 // only formats into a buffer doesn't include <ostream>.
 
 #include <nepdate/format.hpp>

@@ -155,10 +155,10 @@ class date_range : public std::ranges::view_interface<date_range> {
     }
 
     /// Returns true when one range starts the day after the other ends. False at the data ends
-    /// instead of failing (D-16).
+    /// instead of failing.
     [[nodiscard]] constexpr bool is_adjacent_to(date_range other) const noexcept;
 
-    /// Returns the shared days, or std::nullopt when the ranges don't overlap (D-01, D-16).
+    /// Returns the shared days, or std::nullopt when the ranges don't overlap.
     [[nodiscard]] constexpr std::optional<date_range> intersect(date_range other) const noexcept;
 
     /// Returns the smallest range covering both.
@@ -167,23 +167,22 @@ class date_range : public std::ranges::view_interface<date_range> {
     /// Returns this range with other removed: no range, one range or two ranges.
     [[nodiscard]] constexpr range_set subtract(date_range other) const noexcept;
 
-    /// Returns one range per month touched, the first and last clipped to this range (D-16).
+    /// Returns one range per month touched, the first and last clipped to this range.
     [[nodiscard]] std::vector<date_range> split_by_month() const;
 
-    /// Returns one range per fiscal quarter touched, the first and last clipped to this range
-    /// (D-16).
+    /// Returns one range per fiscal quarter touched, the first and last clipped to this range.
     [[nodiscard]] std::vector<date_range> split_by_fiscal_quarter() const;
 
     /// Returns every interval-th day from first() through last(), or out_of_range when interval is
-    /// below 1. The walk stops before the step that would pass last() (D-16).
+    /// below 1. The walk stops before the step that would pass last().
     [[nodiscard]] constexpr result<date_interval_view>
     dates_with_interval(int interval) const noexcept;
 
-    /// Returns every day except Saturday, and except Sunday when exclude_sunday is true (D-16).
+    /// Returns every day except Saturday, and except Sunday when exclude_sunday is true.
     [[nodiscard]] constexpr day_filter_view
     working_days(bool exclude_sunday = false) const noexcept;
 
-    /// Returns every Saturday, and Sunday when include_sunday is true (D-16).
+    /// Returns every Saturday, and Sunday when include_sunday is true.
     [[nodiscard]] constexpr day_filter_view weekend_days(bool include_sunday = true) const noexcept;
 
     [[nodiscard]] constexpr iterator begin() const noexcept {

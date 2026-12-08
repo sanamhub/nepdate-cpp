@@ -1,8 +1,7 @@
-# `nepdate` (C++): public API reference (v0.1)
+# `nepdate` (C++): public API reference
 
-The complete public surface. Behaviour is defined by the shared specification in `shared/spec/`
-(`ALGORITHM.md`, `FORMATTING.md`, `PARSING.md`, `PATRO.md`, `PARITY.md`). Design decisions are in
-ADR-0002 (representation), ADR-0003 (conventions and errors) and ADR-0006 (rvalue accessors).
+The complete public surface. Behaviour follows the hub's
+[specification](https://github.com/sanamhub/nepdate/tree/main/spec).
 
 Rules that apply to every declaration below:
 
@@ -105,7 +104,7 @@ const auto back = nepdate::from_ymd_int(ymd);
 | `NepaliDate AddMonths(double months, bool awayFromMonthEnd = false)` | `date::add_months(int, overflow)` | Optional `overflow::clamp` or `overflow::spill`. |
 | `NepaliDate AddDays(double days)` | `date::add_days(int)` | Returns `result<date>`. |
 | `NepaliDate AddYears(int years, bool awayFromMonthEnd = false)` | `date::add_years(int, overflow)` | `add_months(12 * years)`. |
-| `TimeSpan Subtract(NepaliDate nepDateTo)` | `date::days_until(date)` | Returns `other - this` (D-07). |
+| `TimeSpan Subtract(NepaliDate nepDateTo)` | `date::days_until(date)` | Returns `other - this`. |
 | `TimeSpan Subtract(NepaliDate nepDateTo)` | `date::diff(date)` | Years, months and days as a `date_diff`. |
 | `static TimeSpan operator -(NepaliDate d1, NepaliDate d2)` | `operator-(date, date)` | Returns a `date_diff`; its `total_days` is `d1 - d2`. |
 

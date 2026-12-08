@@ -1,4 +1,4 @@
-# Build modes for the presets noexcept, asan-ubsan, tsan, coverage and fuzz (ADR-0004 §1). They
+# Build modes for the presets noexcept, asan-ubsan, tsan, coverage and fuzz. They
 # apply to tests and tools through nepdate_set_instrumentation(), never to the nepdate INTERFACE
 # target, so a user of the library never inherits them.
 
@@ -11,7 +11,7 @@ set(_nepdate_sanitize_compile "")
 set(_nepdate_sanitize_link "")
 if(NEPDATE_SANITIZE)
     if(MSVC)
-        # MSVC has AddressSanitizer only (ADR-0004 §1); the other kinds are dropped.
+        # MSVC has AddressSanitizer only; the other kinds are dropped.
         if(NOT NEPDATE_SANITIZE MATCHES "address")
             message(FATAL_ERROR
                 "NEPDATE_SANITIZE=${NEPDATE_SANITIZE} is not supported by this compiler")

@@ -33,7 +33,7 @@ enum class quarter : std::uint8_t { q1 = 1, q2, q3, q4 };
             static_cast<month>(first + 2U)};
 }
 
-/// A fiscal year of Nepal, 1 Shrawan to the last day of Ashad (ALGORITHM section 8b, D-08).
+/// A fiscal year of Nepal, 1 Shrawan to the last day of Ashad (ALGORITHM section 8b).
 /// FY 2082/83 is fiscal_year{2082}. Any int is accepted; members that build a date return
 /// out_of_range when it falls outside the calendar.
 class fiscal_year {

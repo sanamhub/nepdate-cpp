@@ -88,7 +88,7 @@ inline constexpr std::uint32_t kMonths = static_cast<std::uint32_t>(kMonthStart.
 } // namespace detail
 
 /// A valid Bikram Sambat date between 1901-01-01 and 2199-12-30. 4 bytes, trivially copyable,
-/// ordered chronologically, with no default constructor (D-01).
+/// ordered chronologically, with no default constructor.
 class date {
   public:
     date() = delete;
@@ -120,7 +120,7 @@ class date {
         return {year(), static_cast<int>(month()), day()};
     }
 
-    /// Returns the packed YYYYMMDD integer, for example 20810415 (D-11).
+    /// Returns the packed YYYYMMDD integer, for example 20810415.
     [[nodiscard]] constexpr int to_ymd_int() const noexcept {
         return (year() * 10'000) + (static_cast<int>(month()) * 100) + day();
     }
@@ -144,7 +144,7 @@ class date {
         return static_cast<int>(detail::kMonthStart[i + 1] - detail::kMonthStart[i]);
     }
 
-    /// Returns the length of this date's year, 364..367 (D-12).
+    /// Returns the length of this date's year, 364..367.
     [[nodiscard]] constexpr int year_length() const noexcept {
         const std::uint32_t first = detail::month_index(*this) / 12U * 12U;
         return static_cast<int>(detail::kMonthStart[first + 12] - detail::kMonthStart[first]);
@@ -173,12 +173,12 @@ class date {
     }
 
     /// Returns the date n days later (earlier for a negative n), or out_of_range when that is
-    /// outside 1901-01-01..2199-12-30 (D-03).
+    /// outside 1901-01-01..2199-12-30.
     [[nodiscard]] constexpr result<date> add_days(int n) const noexcept;
 
     /// Returns the date n months later (earlier for a negative n), ALGORITHM section 8. When the
     /// day doesn't exist in the target month, o decides (see overflow). Returns out_of_range when
-    /// the target month, or the month spill carries into, is outside 1901..2199 (D-02).
+    /// the target month, or the month spill carries into, is outside 1901..2199.
     [[nodiscard]] constexpr result<date> add_months(int n,
                                                     overflow o = overflow::clamp) const noexcept;
 
@@ -186,7 +186,7 @@ class date {
     [[nodiscard]] constexpr result<date> add_years(int n,
                                                    overflow o = overflow::clamp) const noexcept;
 
-    /// Returns other minus this date in days, negative when other is earlier (D-07).
+    /// Returns other minus this date in days, negative when other is earlier.
     [[nodiscard]] constexpr int days_until(date other) const noexcept;
 
     /// Returns the years, months and days from this date to other (ALGORITHM section 8a). The
@@ -233,15 +233,15 @@ class date {
         return static_cast<int>(detail::to_serial(*this)) + detail::kEpochUnixDays;
     }
 
-    // year << 16 | month << 8 | day (ADR-0002 section 1): integer order is chronological order.
+    // year << 16 | month << 8 | day: integer order is chronological order.
     std::uint32_t v_;
 };
 
 static_assert(sizeof(date) == 4);
 static_assert(std::is_trivially_copyable_v<date>);
 
-/// Returns the difference from b to a, in the C# operator direction: positive when a is later
-/// (D-07). The named date::days_until has the opposite direction.
+/// Returns the difference from b to a, in the C# operator direction: positive when a is later.
+/// The named date::days_until has the opposite direction.
 [[nodiscard]] constexpr date_diff operator-(date a, date b) noexcept {
     return b.diff(a);
 }
@@ -259,7 +259,7 @@ constexpr std::uint32_t detail::month_index(date d) noexcept {
     return (((v >> 16U) - static_cast<std::uint32_t>(kMinYear)) * 12U) + ((v >> 8U) & 0xFFU) - 1U;
 }
 
-/// result<date> is 4 bytes (ADR-0002 section 1): every valid date has a year of at least 1901 in
+/// result<date> is 4 bytes: every valid date has a year of at least 1901 in
 /// the high bits, so an error is stored as its errc value with zero year bits.
 template <> class [[nodiscard]] result<date> {
   public:
@@ -281,8 +281,8 @@ template <> class [[nodiscard]] result<date> {
         return d_;
     }
 
-    /// Returns the date by copy, so a range-for over a temporary's value is safe in C++20
-    /// (ADR-0006). On an error: std::abort() at run time without exceptions, a compile error in a
+    /// Returns the date by copy, so a range-for over a temporary's value is safe in C++20.
+    /// On an error: std::abort() at run time without exceptions, a compile error in a
     /// constant expression.
     [[nodiscard]] constexpr date value() && {
         if (!has_value()) {
@@ -305,8 +305,8 @@ template <> class [[nodiscard]] result<date> {
         return d_;
     }
 
-    /// Returns the date by copy, so `*of_year(y)` as a range-for range is safe in C++20
-    /// (ADR-0006). Precondition: has_value().
+    /// Returns the date by copy, so `*of_year(y)` as a range-for range is safe in C++20.
+    /// Precondition: has_value().
     [[nodiscard]] constexpr date operator*() && noexcept {
         assert(has_value());
         return d_;
@@ -442,7 +442,7 @@ constexpr std::optional<date> date::prev() const noexcept {
 /// (ALGORITHM section 3).
 [[nodiscard]] constexpr result<date> make_date(int year, int month, int day) noexcept {
     // Casting to unsigned first wraps negative and huge values into the rejected range, so no
-    // signed arithmetic happens on caller input (ADR-0002 section 3).
+    // signed arithmetic happens on caller input.
     const unsigned y = static_cast<unsigned>(year) - static_cast<unsigned>(detail::kMinYear);
     if (y >= static_cast<unsigned>(detail::kMaxYear - detail::kMinYear + 1)) {
         return errc::out_of_range;
@@ -465,7 +465,7 @@ constexpr std::optional<date> date::prev() const noexcept {
 }
 
 /// Returns the date of a packed YYYYMMDD integer, for example 20810415, or the same validation
-/// error as make_date (D-11). The value is decoded in 64 bits before any narrowing, so it can never
+/// error as make_date. The value is decoded in 64 bits before any narrowing, so it can never
 /// wrap into a valid date; pass std::int64_t so a value beyond int is not truncated at the call.
 [[nodiscard]] constexpr result<date> from_ymd_int(std::int64_t value) noexcept {
     // C# integer division truncates toward zero, which these two operators also do.
@@ -564,7 +564,7 @@ inline constexpr std::chrono::minutes nepal_utc_offset{345};
 /// mean time, so pass the zone's offset for older instants). Where the standard library has a time
 /// zone database, other zones work the same way through their offset, for example
 /// z->get_info(t).offset from std::chrono::time_zone. Returns out_of_range when the clock is
-/// outside AD 1844-04-11..2143-04-15, so today() can fail (PORT-PLAN phase 4).
+/// outside AD 1844-04-11..2143-04-15, so today() can fail.
 [[nodiscard]] inline result<date>
 today(std::chrono::minutes utc_offset = nepal_utc_offset) noexcept {
     return from_sys_time(std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now()),
