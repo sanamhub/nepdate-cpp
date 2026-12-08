@@ -42,7 +42,7 @@ to_chars_number(char* first, char* last, unsigned value, int min_width, lang l) 
     return l == lang::ne ? detail::kMonthNameNe[i] : detail::kMonthNameEn[i];
 }
 
-/// Returns the three-letter English name ("Shr"; D-04: "Asa" for Ashad, "Aso" for Ashoj), or the
+/// Returns the three-letter English name ("Shr"; "Asa" for Ashad, "Aso" for Ashoj), or the
 /// full Nepali name for lang::ne, which has no short form. Returns "" for a value outside 1..12.
 [[nodiscard]] constexpr std::string_view month_short_name(month m, lang l) noexcept {
     const unsigned i = static_cast<unsigned>(m) - 1U;
@@ -232,7 +232,7 @@ template <class Sink> constexpr void write_long(Sink& out, date d, long_format f
 }
 
 // FORMATTING section 5: the standard patterns when the whole pattern is one of them, otherwise a
-// left-to-right scan. Token digits follow l; literal bytes are copied unchanged (D-15).
+// left-to-right scan. Token digits follow l; literal bytes are copied unchanged.
 // NOLINTBEGIN(readability-function-cognitive-complexity): one branch per FORMATTING section 5 token, in
 // the spec's order, so the code reads against the table; 451 pattern vectors cover it.
 template <class Sink>
@@ -328,7 +328,7 @@ constexpr void write_pattern(Sink& out, date d, std::string_view p, lang l) noex
     return to_chars_short(first, last, d, short_format{}, lang::en);
 }
 
-/// Writes "2081-04-15", the interchange form (D-11).
+/// Writes "2081-04-15", the interchange form.
 [[nodiscard]] constexpr std::to_chars_result to_chars_iso(char* first, char* last,
                                                           date d) noexcept {
     return to_chars_short(
@@ -355,7 +355,7 @@ to_chars_pattern(char* first, char* last, date d, std::string_view pattern, lang
     return out.result();
 }
 
-/// Writes both ends of r with the same short format, separated by " - " (D-15).
+/// Writes both ends of r with the same short format, separated by " - ".
 [[nodiscard]] constexpr std::to_chars_result to_chars_range(char* first, char* last, date_range r,
                                                             short_format f, lang l) noexcept {
     detail::span_sink out{.p = first, .last = last};

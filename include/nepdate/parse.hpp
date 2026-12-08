@@ -268,7 +268,7 @@ constexpr void classify_word(std::string_view token, lenient_state& st) noexcept
 }
 
 // The numeric form (step 4): three numbers give Y M D when the first has four digits, D M Y when
-// the last does, and are ambiguous otherwise (2-digit years are never expanded, D-06).
+// the last does, and are ambiguous otherwise (2-digit years are never expanded).
 [[nodiscard]] constexpr result<date> assemble_numeric(const lenient_state& st) noexcept {
     if (st.num_digits[0] == 4) {
         return make_date(st.nums[0], st.nums[1], st.nums[2]);
@@ -294,7 +294,7 @@ constexpr void classify_word(std::string_view token, lenient_state& st) noexcept
 } // namespace detail
 
 /// Parses "year month day" (PARSING section 1): groups of 1 to 4 ASCII or Devanagari digits (mixing
-/// allowed, D-05), separated by any of - / . _ a backslash, space, | and the danda U+0964;
+/// allowed), separated by any of - / . _ a backslash, space, | and the danda U+0964;
 /// leading, trailing and repeated separators are ignored. Returns the date or invalid_character,
 /// wrong_group_count (also for empty input), number_too_long, then out_of_range, invalid_month or
 /// invalid_day.
@@ -347,7 +347,7 @@ constexpr void classify_word(std::string_view token, lenient_state& st) noexcept
 }
 
 /// Parses human input (PARSING section 2). Strict parsing is tried first; otherwise the input is
-/// normalised into at most three kept tokens on a fixed stack (ADR-0002 section 6): Devanagari
+/// normalised into at most three kept tokens on a fixed stack: Devanagari
 /// digits map to ASCII, ',' and the strict separators split tokens, a digits-and-dots token is
 /// re-split on dots, and era markers plus the two dropped words (gate, miti) are dropped. A month
 /// name with two numbers gives the date in any order, three numbers give Y M D or D M Y, and

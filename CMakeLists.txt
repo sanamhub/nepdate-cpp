@@ -2,19 +2,19 @@ cmake_minimum_required(VERSION 3.25...4.1)
 
 project(nepdate VERSION 1.0.0 LANGUAGES CXX)
 
-# The regenerate command is `cmake --build <dir> --target codegen` (ADR-0001 §5). CMake 3.31 and
+# The regenerate command is `cmake --build <dir> --target codegen`. CMake 3.31 and
 # later reserve that target name for their own CODEGEN commands unless this policy is OLD.
 if(POLICY CMP0171)
     cmake_policy(SET CMP0171 OLD)
 endif()
 
 set(CMAKE_CXX_EXTENSIONS OFF)
-# No C++20 modules in v0.1 (ADR-0001 §1), so skip the dependency scan that needs clang-scan-deps.
+# No C++20 modules in v0.1, so skip the dependency scan that needs clang-scan-deps.
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 option(NEPDATE_BUILD_TESTS "Build the core tests (needs the vcpkg feature dev)" ${PROJECT_IS_TOP_LEVEL})
 # patro/ is built by default; the option exists so a core-only consumer
-# (vcpkg port nepdate) can turn it off (ADR-0001 section 4).
+# (vcpkg port nepdate) can turn it off.
 option(NEPDATE_BUILD_PATRO "Build the nepdate::patro library" ON)
 option(NEPDATE_BUILD_TOOLS "Build tools/codegen (needs the vcpkg feature dev)" OFF)
 option(NEPDATE_BUILD_COREONLY "Build tools/coreonly, the core-only program of gate 9" ${PROJECT_IS_TOP_LEVEL})
@@ -22,7 +22,7 @@ option(NEPDATE_BUILD_COREONLY "Build tools/coreonly, the core-only program of ga
 include(cmake/warnings.cmake)
 include(cmake/instrumentation.cmake)
 
-# The core is header-only and adds nothing but the standard to its users (ADR-0001 §3): no compile
+# The core is header-only and adds nothing but the standard to its users: no compile
 # options, no link libraries.
 add_library(nepdate INTERFACE)
 add_library(nepdate::nepdate ALIAS nepdate)

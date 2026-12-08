@@ -1,7 +1,7 @@
 #ifndef NEPDATE_CONVERT_HPP
 #define NEPDATE_CONVERT_HPP
 
-// Ordered batch conversion between BS and Gregorian dates, the C# BulkConvert methods (D-11). The
+// Ordered batch conversion between BS and Gregorian dates, the C# BulkConvert methods. The
 // output is in input order and one error fails the whole call.
 
 #include <nepdate/date.hpp>

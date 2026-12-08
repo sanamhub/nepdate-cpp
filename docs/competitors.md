@@ -2,7 +2,7 @@
 
 Checked 2026-11-02 against GitHub repository search for "nepali date", "bikram sambat" and "nepdate"
 in C and C++, the vcpkg ports tree and the Conan Center recipes. The selection follows
-[`shared/spec/BENCHMARK.md`](../shared/spec/BENCHMARK.md) section 7. Usage is GitHub stars plus
+the hub's [benchmark protocol](../shared/spec/BENCHMARK.md) section 7. Usage is GitHub stars plus
 dependents, read on 2026-11-02, and whether the code is in vcpkg or Conan. The bar is 25 stars or a
 vcpkg or Conan port, first release at least 12 months before 2026-11-02, a release or commit in the
 last 36 months, a license, and a build on the current toolchain.

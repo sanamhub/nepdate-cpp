@@ -8,8 +8,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - `patro::info`, `patro::tithi::name` and `patro::event::name` are now inline over generated
-  tables in an installed header, so a loop over a month's days compiles to direct table reads
-  (ADR-0008). The public API and headers are unchanged. A shared `nepdate-patro` library no
+  tables in an installed header, so a loop over a month's days compiles to direct table reads.
+  The public API and headers are unchanged. A shared `nepdate-patro` library no
   longer exports these three functions; rebuild code that uses it, as every release already
   requires.
 
@@ -17,7 +17,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- The API is stable from 1.0 (hub ADR-0009). No code change in these libraries; released with the family on the 1.0 line.
+- The API is stable from 1.0. No code change in these libraries; released with the family on the 1.0 line.
 
 ## [0.2.0-rc.1] - 2026-11-03
 
