@@ -169,7 +169,7 @@ jobs:
         with:
           subject-path: "dist/nepdate-cpp-${{ env.VERSION }}.tar.gz"
       - name: GitHub Release
-        uses: softprops/action-gh-release@28ab305d0ffa26d60ec4bd614126329e26c7a0ec # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           name: "v${{ env.VERSION }}"
           body_path: release-notes.md
